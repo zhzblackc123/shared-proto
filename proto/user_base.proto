@@ -1,0 +1,34 @@
+// goctl model mongo -t UserBase -d ./models/user_base_model -c
+
+syntax = "proto3";
+
+package models;
+
+option go_package = "github.com/zhzblackc123/shared-proto/gen/go";
+option java_multiple_files = true;
+option java_package = "dev.kratos.models";
+
+message UserBase {
+    // @inject_tag: bson:"_id"
+    string id                = 1;
+    // @inject_tag: bson:"userId"
+    uint64 userId              = 2; 
+    // @inject_tag: bson:"hashedPassword"
+    string hashedPassword      = 3;
+    // @inject_tag: bson:"nickName"
+    string nickName           = 4;
+    // @inject_tag: bson:"sex"
+    uint32 sex                = 5; // 0是女1是男，国际通用
+    // @inject_tag: bson:"lastChangeNickTime"
+    uint32 lastChangeNickTime = 6;
+    // @inject_tag: bson:"headFrame"
+    uint32 headFrame          = 7;
+    // @inject_tag: bson:"lastLoginTime"
+    uint32 lastLoginTime      = 8;
+    // @inject_tag: bson:"registerTime"
+    uint32 registerTime       = 9;
+    // @inject_tag: bson:"lastLoginOutTime"
+    uint32 lastLoginOutTime  = 10;
+    // @inject_tag: bson:"seq"
+    uint64 seq               = 11;
+}

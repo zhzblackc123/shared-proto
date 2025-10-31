@@ -1,0 +1,46 @@
+version: v2
+managed:
+  enabled: true
+  override:
+    - file_option: go_package_prefix
+      value: github.com/zhzblackc123/shared-proto/gen/go
+plugins:
+  - local: protoc-gen-go
+    out: gen/go
+    opt: 
+      - paths=source_relative
+  - local: protoc-gen-ts_proto
+    out: gen/ts
+    opt: 
+      - esModuleInterop=true
+      - importSuffix=
+      - lowerCaseServiceMethods=true
+      - snakeToCamel=true
+      - stringEnums=true
+      - unescapeUnicode=false
+      - useExactTypes=false
+      - outputSchema=false
+      - outputTypeRegistry=false
+      - outputServices=default
+      - outputJsonMethods=false
+      - outputEncodeMethods=false
+      - outputPartialMethods=false
+      - outputClientImpl=false
+      - usePrototypeForDefaults=true
+      - useJsonName=true
+      - useNullAsOptional=true
+      - useDate=false
+      - useOptionals=none
+      - useMapType=true
+      - useReadonlyTypes=false
+      - nestJs=false
+      - onlyTypes=false
+      - fileSuffix=.pb
+      - enumsAsLiterals=false
+      - comments=true
+      - exportCommonSymbols=false
+      - forceLong=string
+      - oneof=unions
+      - unrecognizedEnum=false
+      - outputIndex=false
+      - paths=source_relative

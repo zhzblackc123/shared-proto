@@ -1,0 +1,25 @@
+// goctl model mongo -t UserTask -d ./models/user_task_model -c
+
+syntax = "proto3";
+
+package models;
+
+option go_package = "github.com/zhzblackc123/shared-proto/gen/go";
+option java_multiple_files = true;
+option java_package = "dev.kratos.models";
+
+
+message UserTask {
+    // @inject_tag: bson:"_id"
+    string id                = 1;
+    // @inject_tag: bson:"userId"
+    uint64 userId            = 2;
+	// @inject_tag: bson:"pid"
+    string pid              = 3;
+	// @inject_tag: bson:"appid"
+    string appid              = 4;
+    // @inject_tag: bson:"comTime"
+    int64 comTime      = 5;
+	// @inject_tag: bson:"taskRish"
+    bool taskRish      = 6;
+}
